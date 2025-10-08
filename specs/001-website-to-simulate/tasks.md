@@ -124,6 +124,24 @@ Task: "T032 Implement LoadingIndicator component"
 - [x] **T051**: Integrate visualization into main page between menu and detail view
 - [ ] **T052**: Test visualization across all 5 reactions for layout consistency
 
+## Phase 3.7: 3D Visualization & Expanded Reactions (v0.2.0)
+- [x] **T053**: Add Three.js dependencies to frontend (`@react-three/fiber`, `@react-three/drei`, `three`)
+- [x] **T054**: Create Reaction3DVisualization component with interactive 3D scene (`frontend/src/components/Reaction3DVisualization.tsx`)
+- [x] **T055**: Create VisualizationToggle component for 2D/3D switching (`frontend/src/components/VisualizationToggle.tsx`)
+- [x] **T056**: Add unit tests for VisualizationToggle component (`frontend/tests/unit/visualization_toggle.test.tsx`)
+- [x] **T057**: Integrate toggle component into main page (replace direct visualization)
+- [x] **T058**: Expand backend reactions dataset from 5 to 15 reactions
+  - Add 3 fusion reactions (He-3/D, CNO cycle, Li-6/D, B-11/p)
+  - Add 2 fission reactions (Pu-239, Th-232 capture)
+  - Add 5 decay reactions (H-3, C-14, Ra-226)
+- [x] **T059**: Create enhancement documentation (`docs/enhancement-3d-visualization.md`)
+- [x] **T060**: Update README with new features and reaction list
+- [ ] **T061**: Install Three.js dependencies (`npm install` in frontend)
+- [ ] **T062**: Test 3D visualization with all 15 reactions
+- [ ] **T063**: Verify 3D controls (rotate, zoom, pan) work correctly
+- [ ] **T064**: Test toggle functionality and smooth transitions
+- [ ] **T065**: Validate performance (60fps target for 3D rendering)
+
 ## Validation Checklist
 - [x] All contract endpoints have contract test tasks
 - [x] Each entity has at least one model/service task

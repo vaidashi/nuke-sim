@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import ReactionMenu from '@/components/ReactionMenu';
 import ReactionViewer from '@/components/ReactionViewer';
-import ReactionVisualization from '@/components/ReactionVisualization';
+import VisualizationToggle from '@/components/VisualizationToggle';
 import LoadingIndicator from '@/components/LoadingIndicator';
 import { apiClient } from '@/services/api';
 import type { Reaction, ReactionSummary } from '@/lib/types';
@@ -109,7 +109,7 @@ export default function Home() {
 
         {!loading && (
           <>
-            <ReactionVisualization reaction={currentReaction} />
+            <VisualizationToggle reaction={currentReaction} />
             <ReactionViewer reaction={currentReaction} />
           </>
         )}

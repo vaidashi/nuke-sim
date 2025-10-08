@@ -4,12 +4,15 @@ An interactive web application to explore nuclear reactions, including fusion, f
 
 ## Features
 
-- 🔬 Five scientifically accurate nuclear reactions
+- 🔬 **15 scientifically accurate nuclear reactions** (fusion, fission, decay)
+- 🎮 **Interactive 3D visualization** with Three.js (toggleable 2D/3D views)
 - ⚡ Fast reaction switching (<1 second)
 - ♿ Accessible keyboard navigation
-- 📱 Responsive design (desktop & tablet)
+- 📱 Responsive design (desktop, tablet & mobile)
 - 🔌 Offline-capable with embedded default reaction
 - 📊 Educational explanations and energy data
+- 🎨 Color-coded particle identification
+- 🖱️ Interactive 3D controls (rotate, zoom, pan)
 
 ## Quick Start
 
@@ -61,10 +64,34 @@ npm run test:e2e         # Playwright integration tests
 ## Architecture
 
 - **Backend**: Python 3.11 + FastAPI
-- **Frontend**: Next.js 14 + React + TypeScript
+- **Frontend**: Next.js 14 + React + TypeScript + Three.js
+- **3D Graphics**: React Three Fiber + Three.js
 - **Infrastructure**: Docker + Docker Compose
 
-See `specs/001-website-to-simulate/` for detailed architecture documentation.
+See `specs/001-website-to-simulate/` for detailed architecture documentation.  
+See `docs/enhancement-3d-visualization.md` for 3D features and expanded reactions.
+
+## Reaction Categories
+
+### Fusion (5 reactions)
+- Proton-Proton Fusion (stellar)
+- Deuterium-Tritium Fusion (terrestrial)
+- Helium-3 Deuterium Fusion (aneutronic)
+- CNO Cycle First Step (massive stars)
+- Lithium-6 Deuterium Fusion
+- Boron-11 Proton Fusion (clean fusion)
+
+### Fission (3 reactions)
+- U-235 Thermal Fission
+- Pu-239 Thermal Fission
+- Th-232 Neutron Capture
+
+### Decay (7 reactions)
+- U-238 Alpha Decay
+- Neutron Beta Decay
+- Tritium Beta Decay
+- C-14 Beta Decay (radiocarbon dating)
+- Ra-226 Alpha Decay
 
 ## License
 

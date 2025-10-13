@@ -5,14 +5,18 @@ An interactive web application to explore nuclear reactions, including fusion, f
 ## Features
 
 - 🔬 **15 scientifically accurate nuclear reactions** (fusion, fission, decay)
-- 🎮 **Interactive 3D visualization** with Three.js (toggleable 2D/3D views)
+- � **Animated 3D nuclear reactions** with particle collision sequences
+- �🎮 **Interactive 3D visualization** with Three.js
+- 📊 **Three view modes**: 2D diagram, 3D interactive, Animated 3D
 - ⚡ Fast reaction switching (<1 second)
+- 💥 **Physics-based animations** using React Spring
 - ♿ Accessible keyboard navigation
 - 📱 Responsive design (desktop, tablet & mobile)
 - 🔌 Offline-capable with embedded default reaction
-- 📊 Educational explanations and energy data
-- 🎨 Color-coded particle identification
+- 🎓 Educational explanations and energy data
+- 🎨 Color-coded particle identification with trail effects
 - 🖱️ Interactive 3D controls (rotate, zoom, pan)
+- 🔄 Replay animations on demand
 
 ## Quick Start
 
@@ -66,10 +70,12 @@ npm run test:e2e         # Playwright integration tests
 - **Backend**: Python 3.11 + FastAPI
 - **Frontend**: Next.js 14 + React + TypeScript + Three.js
 - **3D Graphics**: React Three Fiber + Three.js
+- **Animations**: React Spring (physics-based)
 - **Infrastructure**: Docker + Docker Compose
 
 See `specs/001-website-to-simulate/` for detailed architecture documentation.  
-See `docs/enhancement-3d-visualization.md` for 3D features and expanded reactions.
+See `docs/enhancement-3d-visualization.md` for 3D features and expanded reactions.  
+See `docs/animated-3d-reactions.md` for animation system details.
 
 ## Reaction Categories
 

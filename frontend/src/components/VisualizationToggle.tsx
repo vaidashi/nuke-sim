@@ -3,49 +3,56 @@ import type { Reaction } from '@/lib/types';
 import ReactionVisualization from './ReactionVisualization';
 import dynamic from 'next/dynamic';
 
-// Dynamically import 3D component (client-side only, no SSR)
+// Dynamically import 3D components (client-side only, no SSR)
 const Reaction3DVisualization = dynamic(
-    () => import('./Reaction3DVisualization'),
-    { ssr: false, loading: () => <div className="loading-3d">Loading 3D view...</div> }
+  () => import('./Reaction3DVisualization'),
+  { ssr: false, loading: () => <div className="loading-3d">Loading 3D view...</div> }
 );
 
-interface VisualizationToggleProps {
-    reaction: Reaction;
+const ReactionAnimated3D = dynamic(
+  () => import('./ReactionAnimated3D'),
+  { ssr: false, loading: () => <div className="loading-3d">Loading animated 3D...</div> }
+); interface VisualizationToggleProps {
+  reaction: Reaction;
 }
 
 const VisualizationToggle: React.FC<VisualizationToggleProps> = ({ reaction }) => {
-    const [is3D, setIs3D] = useState(false);
+  const [viewMode, setViewMode] = useState<'2d' | '3d' | 'animated'>('2d');
 
-    return (
-        <div className="visualization-toggle-container">
-            <div className="toggle-controls">
-                <button
-                    className={`toggle-btn ${!is3D ? 'active' : ''}`}
-                    onClick={() => setIs3D(false)}
-                    aria-pressed={!is3D}
-                >
-                    <span className="icon">📊</span>
-                    <span>2D View</span>
-                </button>
-                <button
-                    className={`toggle-btn ${is3D ? 'active' : ''}`}
-                    onClick={() => setIs3D(true)}
-                    aria-pressed={is3D}
-                >
-                    <span className="icon">🎮</span>
-                    <span>3D Interactive</span>
-                </button>
-            </div>
+  return (
+    <div className="visualization-toggle-container">
+      <div className="toggle-controls">
+        <button
+          className={`toggle-btn ${viewMode === '2d' ? 'active' : ''}`}
+          onClick={() => setViewMode('2d')}
+          aria-pressed={viewMode === '2d'}
+        >
+          <span className="icon">📊</span>
+          <span>2D View</span>
+        </button>
+        <button
+          className={`toggle-btn ${viewMode === '3d' ? 'active' : ''}`}
+          onClick={() => setViewMode('3d')}
+          aria-pressed={viewMode === '3d'}
+        >
+          <span className="icon">🎮</span>
+          <span>3D Interactive</span>
+        </button>
+        <button
+          className={`toggle-btn ${viewMode === 'animated' ? 'active' : ''}`}
+          onClick={() => setViewMode('animated')}
+          aria-pressed={viewMode === 'animated'}
+        >
+          <span className="icon">🎬</span>
+          <span>Animated 3D</span>
+        </button>
+      </div>
 
-            <div className="visualization-content">
-                {is3D ? (
-                    <Reaction3DVisualization reaction={reaction} />
-                ) : (
-                    <ReactionVisualization reaction={reaction} />
-                )}
-            </div>
-
-            <style jsx>{`
+      <div className="visualization-content">
+        {viewMode === '2d' && <ReactionVisualization reaction={reaction} />}
+        {viewMode === '3d' && <Reaction3DVisualization reaction={reaction} />}
+        {viewMode === 'animated' && <ReactionAnimated3D reaction={reaction} />}
+      </div>            <style jsx>{`
         .visualization-toggle-container {
           margin: 2rem 0;
         }
@@ -113,8 +120,8 @@ const VisualizationToggle: React.FC<VisualizationToggleProps> = ({ reaction }) =
           }
         }
       `}</style>
-        </div>
-    );
+    </div>
+  );
 };
 
 export default VisualizationToggle;
